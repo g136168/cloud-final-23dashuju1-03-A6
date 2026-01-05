@@ -1,0 +1,12 @@
+#!/bin/bash
+# 镜像大小对比脚本
+echo "=== 镜像大小对比 ==="
+echo ""
+echo "基础镜像:"
+docker images basic-webapp --format "table {{.Tag}}\t{{.Size}}"
+echo ""
+echo "优化镜像:"
+docker images optimized-webapp --format "table {{.Tag}}\t{{.Size}}"
+echo ""
+echo "详细对比:"
+docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | grep -E "(basic|optimized)"
